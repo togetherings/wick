@@ -18,24 +18,14 @@ import json
 import os
 import re
 import sys
-import threading
 
 from playwright.sync_api import sync_playwright
 
-from edugame import cli, testing, project as projects
+from edugame import testing, project as projects
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GAME = projects.load(ROOT)
 PLURAL_ONE = {"en": {1}, "fr": {0, 1}}
-
-# The kit's test page sandboxes the game's frame as Kolibri does ("allow-scripts allow-same-origin"), and
-# Chromium warns about that pairing on every page. It's the page, not the game: every other warning still fails.
-SANDBOX_WARNING = "can escape its sandboxing"
-
-
-def problem(message):
-    return message.type == "error" or (message.type == "warning" and SANDBOX_WARNING not in message.text)
-
 
 def words(code):
     with open(os.path.join(ROOT, "lang", "en.json"), encoding="utf-8") as f:
@@ -70,28 +60,12 @@ def shown_time(game):
 
 
 def saved(page):
-    store = page.evaluate("() => JSON.parse(localStorage.getItem('edugame-test-scorm:%s') || '{}')" % GAME.id)
-    return store, json.loads(store.get("cmi.suspend_data") or "{}")
+    return testing.saved(page, GAME.id)
 
 
 def open_game(page, base, code):
-    """The game, fresh, as a learning system that is Kolibri (no score sent), in language `code`."""
-    page.goto(base)
-    page.locator("#game").wait_for()
-    page.select_option("#mode", "scorm")
-    page.locator("#as-kolibri").check()                 # Kolibri gets no score, only the status
-    page.select_option("#lang", code)
-    page.locator("#reset").click()
-    # Each change above reloads the game, some only once the last one has closed: wait for the game to settle,
-    # or clicks may land in a page on its way out.
-    src = None
-    while src != page.locator("#game").get_attribute("src"):
-        src = page.locator("#game").get_attribute("src")
-        page.wait_for_function("""src => { var f = document.getElementById("game");
-          return f.getAttribute("src") !== src || (f.contentWindow.location.href.indexOf(src.split("t=")[1]) > 0
-            && f.contentDocument.querySelector("button.level")); }""", arg=src)
-        page.wait_for_timeout(700)
-    game = page.frame_locator("#game")
+    """The game, fresh, as Kolibri (no score sent), in language `code`, once the test page has settled."""
+    game = testing.open_game(page, base, lang=code)
     assert game.locator("html").get_attribute("lang") == code
     return game
 
@@ -219,17 +193,16 @@ def check_language(browser, base, code, shots):
     assert game.locator(".clock.helping").count() == 1 and game.locator("#legend").is_visible()
 
     # The list of keys holds the keyboard while it's open
-    frame = page.locator("#game").element_handle().content_frame()
-    rows = testing.check_keys_list(page, where=frame)
+    rows = testing.check_keys_list(page, where=game)
     assert any(r[1] == words(code)["keys.t_choose"] for r in rows), rows    # a "read the clock" question
 
     # A phone
     page.set_viewport_size({"width": 390, "height": 800})
     if shots:
         page.screenshot(path=os.path.join(shots, "%s-phone.png" % code))
-    assert game.locator("body").evaluate("b => b.scrollWidth <= b.clientWidth + 1"), code
+    assert testing.fits(game), code
     game.locator("#quit").click()
-    assert game.locator("body").evaluate("b => b.scrollWidth <= b.clientWidth + 1"), code
+    assert testing.fits(game), code
     page.close()
 
 
@@ -239,16 +212,12 @@ def main():
     args = parser.parse_args()
     if args.screenshots:
         os.makedirs(args.screenshots, exist_ok=True)
-    errors = []
-    server = cli.make_preview_server(ROOT, 0)
-    threading.Thread(target=server.serve_forever, daemon=True).start()
-    base = "http://127.0.0.1:%d/" % server.server_address[1]
+    server, base = testing.serve(ROOT)
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch()
             context = browser.new_context(viewport={"width": 1000, "height": 1100})
-            context.on("page", lambda pg: (pg.on("pageerror", lambda e: errors.append(str(e))),
-                                           pg.on("console", lambda m: problem(m) and errors.append(m.text))))
+            errors = testing.watch(context)
             for code in GAME.languages:
                 check_language(context, base, code, args.screenshots)
                 print("%s: OK" % code)

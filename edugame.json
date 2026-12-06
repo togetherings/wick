@@ -2,7 +2,7 @@
   "format": 1,
   "type": "scored",
   "id": "org.togetherings.wick",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "languages": ["en", "fr"],
   "icon": "icon.svg",
   "color": "#b5541c",

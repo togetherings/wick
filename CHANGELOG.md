@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.1
+
+- Checks on EduGame Kit 0.4.0: they run once per pull request (not twice), a newer push stops the older run, a pull
+  request that changes only documents skips the slow checks, and the game is also played on the Kolibri Games
+  games page. The browser test uses the kit's `edugame.testing`.
+- The README starts with links to play the game and to download it.
+- Words players see: the writing style is noted at the top of `lang/en.json`.
+
 ## 0.1.0
 
 - The first two levels: o'clock, and half past (with o'clock times mixed in). Each round is 10 questions that

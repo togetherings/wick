@@ -3,6 +3,7 @@
     "name": "English",
     "dir": "ltr"
   },
+  "_style": "Words players see: sentence case for everything, titles and buttons too (\"Play again\", not \"Play Again\"), plain words, active voice, and the Oxford comma in English lists of three or more. Names keep their capitals: list them in _names, and edugame check won't mention them.",
   "_notes": {
     "time.0": "A time on the hour. {h} (or {n}, for plural sets) is the hour, 1 to 12; {next} is the next hour. Write it the way children learn to say it in your language.",
     "time.30": "Half an hour after {h}. Languages that count towards the next hour (German \"halb drei\" for 2:30) use {next}.",
