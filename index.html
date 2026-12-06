@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WICK</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section id="levels">
+      <p data-t="intro"></p>
+      <ol id="levelList" class="level-list" data-t-attr="aria-label:levels_label"></ol>
+    </section>
+
+    <section id="play" hidden>
+      <div class="bar">
+        <span id="progress" class="muted"></span>
+        <button type="button" id="quit" class="quiet small" data-t="back_to_levels">Levels</button>
+      </div>
+      <p id="kind" class="kind"></p>
+      <p id="prompt" class="question" tabindex="-1"></p>
+      <div class="clock-area">
+        <div id="clock" class="clock-holder"></div>
+        <p id="legend" class="legend" aria-hidden="true">
+          <span class="key-hour" data-t="legend.hour"></span>
+          <span class="key-minute" data-t="legend.minute"></span>
+        </p>
+      </div>
+      <div id="choices" class="choices"></div>
+      <div id="setting" class="setting">
+        <p class="muted small-text" id="setHint" data-t="set_hint"></p>
+        <button type="button" id="check" data-t="check">Check</button>
+      </div>
+      <p id="feedback" class="feedback"></p>
+      <p id="explain" class="explain"></p>
+      <button type="button" id="next" data-t="next" hidden>Next</button>
+    </section>
+
+    <section id="done" hidden>
+      <p id="result" class="result"></p>
+      <p id="passText"></p>
+      <p id="newBest" data-t="new_best" hidden></p>
+      <div class="buttons">
+        <button type="button" id="nextLevel" data-t="next_level" hidden>Next level</button>
+        <button type="button" id="again" data-t="again">Play again</button>
+        <button type="button" id="toLevels" class="quiet" data-t="back_to_levels">Levels</button>
+      </div>
+    </section>
+  </main>
+  <!-- edugame-config.js and edugame.js are made by "edugame build"; keep these two lines. -->
+  <script src="edugame-config.js"></script>
+  <script src="edugame.js"></script>
+  <script src="times.js"></script>
+  <script src="clock.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

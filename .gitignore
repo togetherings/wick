@@ -1,0 +1,8 @@
+# Builds and test output
+dist/
+_site/
+screenshots/
+kolibri-screenshots/
+__pycache__/
+*.pyc
+.DS_Store
