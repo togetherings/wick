@@ -1,0 +1,97 @@
+:root {
+  --bg: #fbf6ef; --text: #1f2a24; --muted: #5d6a62; --accent: #b5541c; --line: #d9cbbb; --card: #fff;
+  --face: #fff; --face-edge: #3b2a1e; --tick: #3b2a1e;
+  --hand: #1f2a24; --hour: #0072b2; --minute: #b5541c; --gone: rgba(230, 159, 0, .22);
+}
+:root[data-theme=dark] {
+  --bg: #1a1612; --text: #ece6df; --muted: #b0a79d; --accent: #e89a5e; --line: #4a3d32; --card: #241e19;
+  --face: #2b241e; --face-edge: #e8dccd; --tick: #e8dccd;
+  --hand: #ece6df; --hour: #56b4e9; --minute: #e89a5e; --gone: rgba(230, 159, 0, .2);
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; font: 18px/1.5 system-ui, sans-serif; background: var(--bg); color: var(--text); }
+main { max-width: 36rem; margin: 0 auto; padding: 1rem; text-align: center; }
+[hidden] { display: none !important; }
+.muted { color: var(--muted); }
+.small-text { font-size: .85rem; margin: .25rem 0 .5rem; }
+
+button { font: inherit; padding: .6rem 1.2rem; min-width: 4rem; border-radius: 10px; border: 2px solid var(--accent);
+  background: var(--accent); color: #fff; cursor: pointer; }
+:root[data-theme=dark] button { color: #1a1612; }
+button.quiet { background: transparent; color: var(--accent); }
+button.small { padding: .2rem .7rem; font-size: .9rem; }
+button:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+button:disabled { cursor: default; }
+.buttons { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin-top: 1rem; }
+
+/* Levels */
+.level-list { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: .8rem; }
+button.level { width: 100%; display: grid; grid-template-columns: 2.6rem 1fr auto; grid-template-areas:
+  "num name badge" "num about about" "num status status" "num help help";
+  text-align: start; column-gap: .8rem; background: var(--card); color: var(--text); border-color: var(--line); }
+button.level.next { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.level .num { grid-area: num; align-self: center; width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; background: var(--accent); color: #fff; font-weight: 700; }
+:root[data-theme=dark] .level .num { color: #1a1612; }
+.level .name { grid-area: name; font-weight: 700; font-size: 1.15rem; }
+.level .about { grid-area: about; font-size: .9rem; }
+.level .status { grid-area: status; font-size: .9rem; color: var(--muted); }
+.level .help-note { grid-area: help; font-size: .8rem; color: var(--muted); font-style: italic; }
+.level .badge { grid-area: badge; font-size: .8rem; font-weight: 700; align-self: start; padding: .1rem .5rem; border-radius: 999px; }
+.level .next-badge { background: var(--accent); color: #fff; }
+.level .done-badge { background: var(--eg-good, #009e73); color: #fff; }
+
+/* A round */
+.bar { display: flex; justify-content: space-between; align-items: center; }
+.kind { margin: .4rem 0 0; font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); }
+.question { font-size: 1.4rem; font-weight: 600; margin: .2rem 0 .5rem; }
+.question:focus { outline: none; }
+.clock-area { display: flex; flex-direction: column; align-items: center; }
+.clock-holder { width: min(82vw, 330px); }
+.legend { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin: .2rem 0; font-size: .85rem; font-weight: 600; }
+.legend .key-hour { color: var(--hour); }
+.legend .key-minute { color: var(--minute); }
+
+.clock { display: block; width: 100%; height: auto; touch-action: none; user-select: none; -webkit-user-select: none; }
+.clock .face { fill: var(--face); stroke: var(--face-edge); stroke-width: 4; }
+.clock .gone { fill: var(--gone); }
+.clock .tick { stroke: var(--tick); stroke-width: 1.2; }
+.clock .tick.big { stroke-width: 3; }
+.clock .numeral { fill: var(--text); font-size: 19px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.clock .minute-ring { display: none; }
+.clock.helping .minute-ring { display: inline; }
+.clock .minute-ring text { fill: var(--minute); font-size: 9.5px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.clock .hand-line { stroke: var(--hand); stroke-linecap: round; }
+.clock .hand-hit { stroke: transparent; stroke-width: 26; stroke-linecap: round; }
+.clock .hand-knob { fill: transparent; stroke: none; }
+.clock.helping .hour .hand-line { stroke: var(--hour); }
+.clock.helping .minute .hand-line { stroke: var(--minute); }
+.clock.moving .hand { cursor: grab; }
+.clock.moving .hand-knob { fill: var(--hand); stroke: var(--face); stroke-width: 2; }
+.clock.moving.helping .hour .hand-knob { fill: var(--hour); }
+.clock.moving.helping .minute .hand-knob { fill: var(--minute); }
+.clock .hand:focus { outline: none; }
+.clock .hand:focus-visible .hand-knob { stroke: var(--text); stroke-width: 4; }
+.clock .ghost line { stroke: var(--eg-good, #009e73); stroke-width: 5; stroke-dasharray: 7 5; stroke-linecap: round; opacity: .9; }
+.clock .ghost line:first-child { stroke-width: 8; }
+.clock .cap { fill: var(--hand); }
+
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin: .8rem 0; }
+button.choice { background: var(--card); color: var(--text); border-color: var(--line); display: flex; flex-direction: column; padding: .5rem; }
+button.choice .digits { font-size: .85rem; color: var(--muted); }
+button.choice.right { border-color: var(--eg-good, #009e73); box-shadow: 0 0 0 3px var(--eg-good, #009e73); }
+button.choice.wrong { border-color: var(--eg-bad, #d55e00); border-style: dashed; text-decoration: line-through; }
+button.choice:disabled:not(.right):not(.wrong) { opacity: .6; }
+.setting { margin: .5rem 0; }
+.feedback { min-height: 1.5rem; font-weight: 700; margin: .5rem 0 .2rem; }
+.feedback.good { color: var(--eg-good, #009e73); }
+.feedback.bad { color: var(--text); }
+.explain { font-size: .95rem; margin: 0 0 .6rem; }
+
+/* Results */
+.result { font-size: 1.4rem; font-weight: 600; }
+
+@media (max-width: 420px) {
+  body { font-size: 16px; }
+  .question { font-size: 1.2rem; }
+}
