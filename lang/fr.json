@@ -79,5 +79,9 @@
   "keys.t_arrows": "Tourner l'aiguille prise",
   "keys.k_check": "Entrée",
   "keys.t_check": "Vérifier, puis continuer",
-  "keys.hint_set": "H ou M : Prendre une aiguille · Flèches : La tourner · Entrée : Vérifier · ? : Liste des touches"
+  "keys.hint_set": "H ou M : Prendre une aiguille · Flèches : La tourner · Entrée : Vérifier · ? : Liste des touches",
+  "about": [
+    "WICK apprend à lire l'heure sur une horloge à aiguilles, pas à pas : d'abord les heures pile, puis les demi-heures.",
+    "Chaque partie a 10 questions. Certaines te demandent de lire l'horloge, d'autres de la mettre à l'heure en déplaçant les aiguilles. L'aide colore les aiguilles et montre les minutes autour du cadran, jusqu'à ce que tu connaisses le niveau."
+  ]
 }

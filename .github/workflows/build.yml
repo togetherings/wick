@@ -12,10 +12,16 @@ name: Build
 
 on:
   push:
+    branches: [main]     # pull requests run the checks themselves: pushing to their branch doesn't run them twice
   pull_request:
   release:
     types: [published]
   workflow_dispatch:
+
+# A newer push to the same pull request stops the checks still running for the older one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: write      # only used to attach the zips to a release
@@ -23,10 +29,11 @@ permissions:
 jobs:
   kit:
     name: Kit
-    uses: togetherings/edugame-kit/.github/workflows/game.yml@v0.3.12
+    uses: togetherings/edugame-kit/.github/workflows/game.yml@v0.5.1
     with:
       tests: node tests/times_test.js      # times, rounds, hands, and the words for every time
       browser-tests: python -m tests.e2e_browser --screenshots screenshots   # both levels, in English and French
+      games-page: true                     # also play it on the Kolibri Games games page
     #   each-language: true                # also one zip per language (for games in several languages)
     #   release-bundles: true              # games with packages: a release gets a zip of zips per language
     #   kolibri: false                     # to skip playing it in a real Kolibri

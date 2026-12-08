@@ -1,5 +1,7 @@
 # WICK: Workshops in Clock Knowledge
 
+**[Play it](https://togetherings.github.io/wick/)** · [Download WICK](https://github.com/togetherings/wick/releases/latest)
+
 A game to teach how to read an analogue clock, made with
 [EduGame Kit](https://github.com/togetherings/edugame-kit). It's a Scored Game: one zip works in Kolibri (with
 Kolibri Games scoreboards), in Moodle and other SCORM 1.2 learning systems, and unzipped on RACHEL.
@@ -56,5 +58,6 @@ edugame kolibri-test .                # plays it in a real Kolibri (needs pip in
 | `game.js` | the levels screen, a round, and the results |
 | `lang/` | every word the game shows |
 
-The Build workflow checks, builds and plays the game in a real Kolibri on every push, and attaches the zip to each
-release.
+On GitHub, the **Build** workflow checks, builds and plays the game (in a real Kolibri and on the Kolibri Games
+games page) on every pull request and every change to `main`, and attaches the zip to each release. A pull request
+that changes only documents skips the slow checks. The **GitHub Pages** workflow publishes the web page from `main`.

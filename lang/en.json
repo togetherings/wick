@@ -3,6 +3,7 @@
     "name": "English",
     "dir": "ltr"
   },
+  "_style": "Words players see: sentence case for everything, titles and buttons too (\"Play again\", not \"Play Again\"), plain words, active voice, and the Oxford comma in English lists of three or more. Names keep their capitals and have one agreed name in each language: list them in _names, in groups (the kit's docs/LANGUAGES.md, \"Names\").",
   "_notes": {
     "time.0": "A time on the hour. {h} (or {n}, for plural sets) is the hour, 1 to 12; {next} is the next hour. Write it the way children learn to say it in your language.",
     "time.30": "Half an hour after {h}. Languages that count towards the next hour (German \"halb drei\" for 2:30) use {next}.",
@@ -11,7 +12,8 @@
     "explain.30": "Shown after a wrong answer while clock help is on. {time} is the right time, said as in time.30.",
     "desc.hour_at": "Read out by screen readers: where the short hand points. Never say the time itself.",
     "level.hours_about": "On a level's button, under its name. Keep it short.",
-    "keys.hint_read": "Shown for a few seconds the first time a key is used."
+    "keys.hint_read": "Shown for a few seconds the first time a key is used.",
+    "about": "The About panel (ⓘ in the header): what the game is, in a few short paragraphs."
   },
   "title": "WICK: Workshops in Clock Knowledge",
   "description": "Learn to read a clock with hands, one step at a time.",
@@ -83,5 +85,9 @@
   "keys.t_arrows": "Move the hand you have",
   "keys.k_check": "Enter",
   "keys.t_check": "Check, then go on",
-  "keys.hint_set": "H or M: Take a hand · Arrows: Move it · Enter: Check · ?: List of keys"
+  "keys.hint_set": "H or M: Take a hand · Arrows: Move it · Enter: Check · ?: List of keys",
+  "about": [
+    "WICK teaches how to read a clock with hands, one step at a time: first o'clock, then half past.",
+    "Each round has 10 questions. Some ask you to read the clock, and some ask you to set it by moving the hands. Clock help colours the hands and shows the minutes round the edge until you know the level."
+  ]
 }

@@ -12,5 +12,6 @@
 - Every word players see is in `lang/*.json` (English and French). Sentence case, plain words, active voice, and
   the Oxford comma in English lists.
 - Every update: bump `version` in `edugame.json`, add a CHANGELOG entry, run `node tests/times_test.js`,
-  `edugame check .` and `python -m tests.e2e_browser`. GitHub also plays it in a real Kolibri.
+  `edugame check .` and `python -m tests.e2e_browser` (it uses the kit's `edugame.testing`). GitHub also plays
+  `tests/kolibri_play.py` in a real Kolibri and on the Kolibri Games games page (`game.where` says which).
 - Changes reach `main` through pull requests only; the owner merges and publishes releases (tag `vX.Y.Z`).
