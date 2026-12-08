@@ -29,7 +29,7 @@ permissions:
 jobs:
   kit:
     name: Kit
-    uses: togetherings/edugame-kit/.github/workflows/game.yml@v0.4.0
+    uses: togetherings/edugame-kit/.github/workflows/game.yml@v0.5.0
     with:
       tests: node tests/times_test.js      # times, rounds, hands, and the words for every time
       browser-tests: python -m tests.e2e_browser --screenshots screenshots   # both levels, in English and French

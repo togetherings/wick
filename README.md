@@ -1,6 +1,6 @@
 # WICK: Workshops in Clock Knowledge
 
-**[Play it](https://togetherings.github.io/wick/)** · [Download it for your school](https://github.com/togetherings/wick/releases/latest)
+**[Play it](https://togetherings.github.io/wick/)** · [Download WICK](https://github.com/togetherings/wick/releases/latest)
 
 A game to teach how to read an analogue clock, made with
 [EduGame Kit](https://github.com/togetherings/edugame-kit). It's a Scored Game: one zip works in Kolibri (with

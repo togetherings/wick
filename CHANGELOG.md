@@ -7,6 +7,11 @@
   games page. The browser test uses the kit's `edugame.testing`.
 - The README starts with links to play the game and to download it.
 - Words players see: the writing style is noted at the top of `lang/en.json`.
+- EduGame Kit 0.5.0: the header's symbol buttons, the About panel (with new `about` words in English and French)
+  and the text size choice in Options. The text grows with it (sizes in `rem`).
+- Colours that are easier to see: the level and answer buttons have darker edges, the "Passed" badge and the green
+  "right" text use darker green in the light theme, and badges in the dark theme have dark text.
+- The README links to "Download WICK", and the zip has the LICENSE file.
 
 ## 0.1.0
 
