@@ -135,7 +135,14 @@ def play_round(page, game, code, wrong=(), drag=False, shots=None, name=""):
                 page.screenshot(path=os.path.join(shots, "%s-set.png" % name))
             page.keyboard.press("Enter")                    # Enter on a hand checks
             if n in wrong:
-                game.locator(".clock .ghost").wait_for()        # the right answer, drawn after the check
+                try:                                            # the right answer, drawn after the check
+                    game.locator(".clock .ghost").wait_for(timeout=5000)
+                except Exception:
+                    raise AssertionError("no dashed hands after a wrong setting: %r" % game.locator("body").evaluate(
+                        "() => [document.activeElement && document.activeElement.outerHTML.slice(0, 120),"
+                        " document.getElementById('feedback').textContent,"
+                        " document.querySelector('.clock .ghost').getAttribute('style'),"
+                        " document.querySelector('.clock').getAttribute('class')]"))
         fb = game.locator("#feedback").inner_text()
         assert (fb == words(code)["right"]) == (n not in wrong), (n, fb)
         if shots and n in wrong:
