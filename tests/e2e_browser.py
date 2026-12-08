@@ -135,7 +135,7 @@ def play_round(page, game, code, wrong=(), drag=False, shots=None, name=""):
                 page.screenshot(path=os.path.join(shots, "%s-set.png" % name))
             page.keyboard.press("Enter")                    # Enter on a hand checks
             if n in wrong:
-                assert game.locator(".clock .ghost").is_visible()
+                game.locator(".clock .ghost").wait_for()        # the right answer, drawn after the check
         fb = game.locator("#feedback").inner_text()
         assert (fb == words(code)["right"]) == (n not in wrong), (n, fb)
         if shots and n in wrong:
