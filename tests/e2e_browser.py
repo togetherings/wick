@@ -1,5 +1,5 @@
 """
-Plays WICK in Chromium on EduGame Kit's test page (as a learning system, like Kolibri) and checks that
+Plays WICK in Chromium on Edugame Kit's test page (as a learning system, like Kolibri) and checks that
 
   * both levels play through: reading the clock (choosing an answer) and setting it (with the arrow keys,
     and by dragging a hand), with the right answer shown after a wrong one
@@ -11,7 +11,7 @@ Plays WICK in Chromium on EduGame Kit's test page (as a learning system, like Ko
 
     python -m tests.e2e_browser [--screenshots DIR]
 
-Needs EduGame Kit (pip install git+https://github.com/togetherings/edugame-kit) and Playwright.
+Needs Edugame Kit (pip install git+https://github.com/togetherings/edugame-kit) and Playwright.
 """
 import argparse
 import json
